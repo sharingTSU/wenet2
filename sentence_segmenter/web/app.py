@@ -3,11 +3,15 @@ import sys
 import tempfile
 from flask import Flask, render_template, jsonify, request
 from flask_cors import CORS
-import uuid
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
-from sentence_segmenter import RuleManager, SentenceSegmenter, RuleType
+try:
+    from rule_manager import RuleManager, RuleType
+    from sentence_segmenter import SentenceSegmenter
+except ImportError:
+    from sentence_segmenter.rule_manager import RuleManager, RuleType
+    from sentence_segmenter.sentence_segmenter import SentenceSegmenter
 
 
 app = Flask(__name__)

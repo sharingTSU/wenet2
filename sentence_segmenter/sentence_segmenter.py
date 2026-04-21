@@ -4,7 +4,11 @@ from dataclasses import dataclass
 import os
 import sys
 
-from .rule_manager import RuleManager, SentenceRule, RuleType
+try:
+    from .rule_manager import RuleManager, SentenceRule, RuleType
+except ImportError:
+    sys.path.insert(0, os.path.dirname(__file__))
+    from rule_manager import RuleManager, SentenceRule, RuleType
 
 
 @dataclass
