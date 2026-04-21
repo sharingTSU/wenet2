@@ -251,7 +251,9 @@ def health_check():
         'success': True,
         'asr_model_loaded': asr_model is not None,
         'punc_model_loaded': punc_model is not None,
-        'rule_count': len(rule_manager.get_all_rules())
+        'rule_count': len(rule_manager.get_all_rules()),
+        'rule_enabled_count': len(rule_manager.get_enabled_rules()),
+        'full_mode': asr_model is not None or punc_model is not None
     })
 
 

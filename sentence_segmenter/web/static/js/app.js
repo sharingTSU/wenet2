@@ -450,11 +450,13 @@ async function checkHealth() {
         if (result.success) {
             let statusHtml = '';
             if (result.asr_model_loaded && result.punc_model_loaded) {
-                statusHtml = `<span class="text-success"><i class="bi bi-check-circle"></i> 所有功能已就绪</span>`;
+                statusHtml = `<span class="text-success"><i class="bi bi-check-circle"></i> 所有功能已就绪 (${result.rule_enabled_count}条规则)</span>`;
             } else if (result.punc_model_loaded) {
-                statusHtml = `<span class="text-warning"><i class="bi bi-exclamation-triangle"></i> 文本断句就绪，语音识别未加载</span>`;
+                statusHtml = `<span class="text-warning"><i class="bi bi-exclamation-triangle"></i> 文本断句就绪 (${result.rule_enabled_count}条规则)</span>`;
+            } else if (result.asr_model_loaded) {
+                statusHtml = `<span class="text-warning"><i class="bi bi-exclamation-triangle"></i> ASR模型就绪 (${result.rule_enabled_count}条规则)</span>`;
             } else {
-                statusHtml = `<span class="text-info"><i class="bi bi-info-circle"></i> 规则管理就绪（未加载ASR模型）</span>`;
+                statusHtml = `<span class="text-info"><i class="bi bi-info-circle"></i> 规则管理就绪 (${result.rule_enabled_count}条规则) - 如需完整功能请启动时不使用--no-models参数</span>`;
             }
             statusEl.innerHTML = statusHtml;
         }

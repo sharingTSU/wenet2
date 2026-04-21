@@ -42,7 +42,7 @@ DEFAULT_RULES = [
         "name": "句号断句",
         "rule_type": RuleType.PUNCTUATION,
         "pattern": "。",
-        "description": "遇到句号时断句",
+        "description": "遇到句号时断句（WeNet标点模型默认规则）",
         "enabled": True,
         "priority": 1,
         "break_position": "after"
@@ -51,7 +51,7 @@ DEFAULT_RULES = [
         "name": "问号断句",
         "rule_type": RuleType.PUNCTUATION,
         "pattern": "？",
-        "description": "遇到问号时断句",
+        "description": "遇到问号时断句（WeNet标点模型默认规则）",
         "enabled": True,
         "priority": 1,
         "break_position": "after"
@@ -66,93 +66,39 @@ DEFAULT_RULES = [
         "break_position": "after"
     },
     {
-        "name": "然后断句",
-        "rule_type": RuleType.KEYWORD,
-        "pattern": "然后",
-        "description": "在'然后'前断句",
-        "enabled": True,
+        "name": "逗号断句",
+        "rule_type": RuleType.PUNCTUATION,
+        "pattern": "，",
+        "description": "遇到逗号时断句（可选，默认禁用）",
+        "enabled": False,
         "priority": 2,
-        "break_position": "before"
-    },
-    {
-        "name": "接下来断句",
-        "rule_type": RuleType.KEYWORD,
-        "pattern": "接下来",
-        "description": "在'接下来'前断句",
-        "enabled": True,
-        "priority": 2,
-        "break_position": "before"
-    },
-    {
-        "name": "另外断句",
-        "rule_type": RuleType.KEYWORD,
-        "pattern": "另外",
-        "description": "在'另外'前断句",
-        "enabled": True,
-        "priority": 2,
-        "break_position": "before"
-    },
-    {
-        "name": "还有断句",
-        "rule_type": RuleType.KEYWORD,
-        "pattern": "还有",
-        "description": "在'还有'前断句",
-        "enabled": True,
-        "priority": 2,
-        "break_position": "before"
-    },
-    {
-        "name": "同时断句",
-        "rule_type": RuleType.KEYWORD,
-        "pattern": "同时",
-        "description": "在'同时'前断句",
-        "enabled": True,
-        "priority": 2,
-        "break_position": "before"
-    },
-    {
-        "name": "但是断句",
-        "rule_type": RuleType.KEYWORD,
-        "pattern": "但是",
-        "description": "在'但是'前断句",
-        "enabled": True,
-        "priority": 2,
-        "break_position": "before"
-    },
-    {
-        "name": "不过断句",
-        "rule_type": RuleType.KEYWORD,
-        "pattern": "不过",
-        "description": "在'不过'前断句",
-        "enabled": True,
-        "priority": 2,
-        "break_position": "before"
-    },
-    {
-        "name": "语气词-啊",
-        "rule_type": RuleType.MOOD_WORD,
-        "pattern": "啊",
-        "description": "遇到'啊'时在其后断句",
-        "enabled": True,
-        "priority": 3,
         "break_position": "after"
     },
     {
-        "name": "语气词-呢",
-        "rule_type": RuleType.MOOD_WORD,
-        "pattern": "呢",
-        "description": "遇到'呢'时在其后断句",
-        "enabled": True,
-        "priority": 3,
+        "name": "顿号断句",
+        "rule_type": RuleType.PUNCTUATION,
+        "pattern": "、",
+        "description": "遇到顿号时断句（可选，默认禁用）",
+        "enabled": False,
+        "priority": 2,
         "break_position": "after"
     },
     {
-        "name": "语气词-吧",
-        "rule_type": RuleType.MOOD_WORD,
-        "pattern": "吧",
-        "description": "遇到'吧'时在其后断句",
-        "enabled": True,
-        "priority": 3,
+        "name": "分号断句",
+        "rule_type": RuleType.PUNCTUATION,
+        "pattern": "；",
+        "description": "遇到分号时断句（可选，默认禁用）",
+        "enabled": False,
+        "priority": 2,
+        "break_position": "after"
+    },
+    {
+        "name": "冒号断句",
+        "rule_type": RuleType.PUNCTUATION,
+        "pattern": "：",
+        "description": "遇到冒号时断句（可选，默认禁用）",
+        "enabled": False,
+        "priority": 2,
         "break_position": "after"
     },
 ]
