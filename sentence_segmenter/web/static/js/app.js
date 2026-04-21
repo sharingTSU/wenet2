@@ -117,6 +117,7 @@ function renderRules(rules) {
     
     document.querySelectorAll('.delete-rule-btn').forEach(btn => {
         btn.addEventListener('click', () => deleteRule(parseInt(btn.dataset.id)));
+    });
 }
 
 async function toggleRule(ruleId) {
@@ -449,16 +450,18 @@ async function checkHealth() {
         if (result.success) {
             let statusHtml = '';
             if (result.asr_model_loaded && result.punc_model_loaded) {
-                statusHtml = `<span class="text-success"><i class="bi bi-check-circle"></i> 所有模型已就绪</span>`;
+                statusHtml = `<span class="text-success"><i class="bi bi-check-circle"></i> 所有功能已就绪</span>`;
             } else if (result.punc_model_loaded) {
-                statusHtml = `<span class="text-warning"><i class="bi bi-exclamation-triangle"></i> 标点模型就绪，ASR模型未加载</span>`;
+                statusHtml = `<span class="text-warning"><i class="bi bi-exclamation-triangle"></i> 文本断句就绪，语音识别未加载</span>`;
             } else {
-                statusHtml = `<span class="text-danger"><i class="bi bi-x-circle"></i> 模型未加载</span>`;
+                statusHtml = `<span class="text-info"><i class="bi bi-info-circle"></i> 规则管理就绪（未加载ASR模型）</span>`;
             }
             statusEl.innerHTML = statusHtml;
         }
     } catch (error) {
         console.error('Health check failed:', error);
+        document.getElementById('modelStatus').innerHTML = 
+            `<span class="text-danger"><i class="bi bi-x-circle"></i> 连接失败</span>`;
     }
 }
 
