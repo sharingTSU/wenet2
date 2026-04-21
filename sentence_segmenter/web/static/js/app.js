@@ -76,7 +76,7 @@ function renderRules(rules) {
                 <div class="flex-grow-1">
                     <div class="d-flex align-items-center gap-2 mb-1">
                         <span class="badge rule-badge rule-type-${rule.rule_type}">
-                            ${ruleTypeLabels[rule.rule_type] || rule.rule_type
+                            ${ruleTypeLabels[rule.rule_type] || rule.rule_type}
                         </span>
                         <strong>${rule.name}</strong>
                         ${rule.enabled ? '' : '<span class="badge bg-secondary">已禁用</span>'}
